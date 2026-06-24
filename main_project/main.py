@@ -1120,8 +1120,8 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
     十分端に寄っていたらステアリングを戻し、straight_seconds 秒だけ直進する。
     """
     frame_width = FRAME_SIZE[0]
-    red_target_x = 80
-    green_target_x = frame_width - 80
+    red_target_x = 90
+    green_target_x = frame_width - 90
     max_angle = 30
     kp = 0.3
     ki = 0
@@ -1146,11 +1146,11 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
             center_x, center_y = obj["center"]
             current_height = obj["size"][1]
 
-            if current_height >= 130:
+            if current_height >= 90:
                 if color_name == "red":
-                    too_far_from_edge = center_x > 105
+                    too_far_from_edge = center_x > 135
                 else:
-                    too_far_from_edge = center_x < frame_width - 105
+                    too_far_from_edge = center_x < frame_width - 135
 
                 if too_far_from_edge:
                     # バックする
@@ -1178,14 +1178,16 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
 
             if color_name == "red":
                 if ab == 0:
-                    target_x = red_target_x
+                    print("unt")
+                    target_x = 35.8+6800/(current_height+1.2)
                 else:
-                    target_x = 5.6+21750/(current_height+83.1)
+                    target_x = red_target_x
             else:
                 if ab == 0:
-                    target_x = green_target_x
+                    print("Unt")
+                    target_x = 480-(35.8+6800/(current_height+1.2))
                 else:
-                    target_x = 480-(5.6+21750/(current_height+83.1))
+                    target_x = green_target_x
 
             error = center_x - target_x
 
@@ -1249,10 +1251,11 @@ def main():
         detector.start()
         if detector.recording_path is not None:
             print(f"録画開始: {detector.recording_path}")
-
-        while True :
-            untiunti(50)
+    
+        while True:
             find_obj(70, 1)
+            untiunti(50)
+        
         
        
 

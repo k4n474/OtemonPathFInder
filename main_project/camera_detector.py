@@ -22,7 +22,7 @@ FRAME_SIZE = (480,270)# (320, 180)(640, 360)(960, 540)
 # main は処理用の軽い出力サイズ、raw は広い画角を保つためのセンサー読み出しサイズ。
 RAW_SENSOR_SIZE = (4608, 2592)
 RECORDING_FPS = 20.0
-MIN_AREA = 500
+MIN_AREA = 50
 KERNEL = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
 PREVIEW_PORT = 8000
 GUIDE_COLOR = (0, 255, 255)
@@ -52,7 +52,7 @@ COLOR_RULES = {
     "red": {
         "max_distance": 14.0,
         "distance_margin": 2.5,
-        "min_saturation": 50,
+        "min_saturation": 30,
         "min_value": 40,
         "value_weight": 0.6,
         "hue_ranges": ((0, 8), (170, 179)),
@@ -613,6 +613,8 @@ class PiColorDetector:
             hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
             red_mask = create_mask(hsv, "red", self.models["red"], [self.models["green"], self.models["other"]])
             green_mask = create_mask(hsv, "green", self.models["green"], [self.models["red"], self.models["other"]])
+            red_mask[:GUIDE_TOP_LINE_Y, :] = 0
+            green_mask[:GUIDE_TOP_LINE_Y, :] = 0
             red_objects = find_objects(red_mask)
             green_objects = find_objects(green_mask)
         else:
