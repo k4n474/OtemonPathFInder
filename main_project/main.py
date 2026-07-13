@@ -5,19 +5,21 @@ import time
 # from ultrasound import us_get, dis_get, us_back_get, dis_back_get
 from time import sleep
 
+from buzzer import buzzer_start, buzzer_stop, buzzer_sleep, hurt_beats
+
 
 TIMEOUT_SECONDS = 30
 FAR_OBJECT_AREA_MAX = 3500
-detector = PiColorDetector(enable_recording=True, detect_boundary_enabled=False)
+# detector = PiColorDetector(enable_recording=False, detect_boundary_enabled=False)
 from newobot import dc_motor, set_angle, stop, cleanup
 
 
-def set_boundary_detection(enabled):
-    detector.detect_boundary_enabled = enabled
+# def set_boundary_detection(enabled):
+#     detector.detect_boundary_enabled = enabled
 
 
-def set_object_detection(enabled):
-    detector.detect_objects_enabled = enabled
+# def set_object_detection(enabled):
+#     detector.detect_objects_enabled = enabled
 
 class PIDController:
     def __init__(self, kp=0.1, ki=0.01, kd=0.05, integral_limit=None):
@@ -402,14 +404,58 @@ def find_obj(duty_cycle, rd):
 def main():
     print("robot init")
     try:
-        detector.start()
-        if detector.recording_path is not None:
-            print(f"録画開始: {detector.recording_path}")
+        # detector.start()
+        # if detector.recording_path is not None:
+        #     print(f"録画開始: {detector.recording_path}")
+        
+        power = 80
+
+        set_angle(0)
+
+        for i in range(5):
+            set_angle(i * -10)
+            buzzer_sleep(0.1)
+            sleep(1)
         
 
-        dc_motor(80)
-        sleep(10)
-        stop()
+        # dc_motor(power)
+        # sleep(1)
+        # stop()
+
+        # sleep(0.5)
+
+        # dc_motor(power * -1)
+        # sleep(1)
+        # stop()
+
+        # sleep(0.5)
+
+        # set_angle(50)
+        # dc_motor(power)
+        # sleep(1)
+        # stop()
+
+        # sleep(0.5)
+
+        # dc_motor(power * -1)
+        # sleep(1)
+        # stop()
+
+        # sleep(0.5)
+
+
+        # set_angle(-50)
+        # dc_motor(power)
+        # sleep(1)
+        # stop()
+
+        # sleep(0.5)
+        
+        # dc_motor(power *-1)
+        # sleep(1)
+        # stop()
+
+
 
         # while True:
         #     # find_obj(70, 1)
@@ -442,9 +488,9 @@ def main():
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"エラー: {exc}")
     finally:
-        detector.stop()
-        if detector.recording_path is not None:
-            print(f"録画保存: scp raspi:{detector.recording_path} ~/workspace/pivideos")
+        # detector.stop()
+        # if detector.recording_path is not None:
+        #     print(f"録画保存: scp raspi:{detector.recording_path} ~/workspace/pivideos")
         cleanup()
         print("cleanup")
 

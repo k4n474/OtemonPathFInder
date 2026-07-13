@@ -1,26 +1,140 @@
-from gpiozero import Servo
+import RPi.GPIO as GPIO
 from time import sleep
 
-servo = Servo(
-    13,
-    min_pulse_width=0.8 / 1000,
-    max_pulse_width=2.2 / 1000
-)
+BUZZER = 19
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(BUZZER, GPIO.OUT)
 
 try:
     while True:
-        servo.value = 0
-        sleep(2)
-        servo.value = 0.7
-        sleep(2)
-        servo.value = 0
-        sleep(2)
-        servo.value = -0.7
-        sleep(2)
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.1)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.7)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.8)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.8)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.05)
+        
+        GPIO.output(BUZZER, GPIO.HIGH)  # 鳴らす
+        sleep(8)
+        
+        GPIO.output(BUZZER, GPIO.LOW)   # 止める
+        sleep(0.8)
+        
+
+        
         
 
 except KeyboardInterrupt:
     pass
 
 finally:
-    servo.detach()
+    GPIO.output(BUZZER, GPIO.LOW)
+    GPIO.cleanup()

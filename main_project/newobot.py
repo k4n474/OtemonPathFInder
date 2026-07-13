@@ -23,10 +23,12 @@ def dc_motor(speed):
         motor_in2.value = speed * -1
 
 def set_angle(angle):
-    if angle > 50:
-        angle = 50
-    elif angle < -50:
-        angle = -50
+    dif = 0
+    angle += dif
+    if angle > 50 + dif:
+        angle = 50 + dif
+    elif angle < -50 + dif:
+        angle = -50 + dif
     angle = angle / 71.4
     servo.value = angle
 
