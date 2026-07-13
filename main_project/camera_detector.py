@@ -19,6 +19,7 @@ DEFAULT_SAMPLE_DIR = BASE_DIR / "samples"
 DEFAULT_RECORDING_DIR = BASE_DIR / "recordings"
 
 FRAME_SIZE = (480,270)# (320, 180)(640, 360)(960, 540)
+DEFAULT_IGNORE_BELOW_Y = FRAME_SIZE[1] * 2 // 3
 # main は処理用の軽い出力サイズ、raw は広い画角を保つためのセンサー読み出しサイズ。
 RAW_SENSOR_SIZE = (4608, 2592)
 RECORDING_FPS = 20.0
@@ -485,7 +486,8 @@ class PiColorDetector:
         self._last_seen_result_id = 0
         self._last_fps_time = None
         self._fps = 0.0
-        self.ignore_below_y = None
+        # 画面の下1/3は物体検出の対象外にする。
+        self.ignore_below_y = DEFAULT_IGNORE_BELOW_Y
 
     def load_models(self):
         red_samples = load_hsv_samples(self.sample_dir, "red")
@@ -615,6 +617,10 @@ class PiColorDetector:
             green_mask = create_mask(hsv, "green", self.models["green"], [self.models["red"], self.models["other"]])
             red_mask[:GUIDE_TOP_LINE_Y, :] = 0
             green_mask[:GUIDE_TOP_LINE_Y, :] = 0
+            if self.ignore_below_y is not None:
+                limit_y = max(0, min(int(self.ignore_below_y), frame.shape[0]))
+                red_mask[limit_y:, :] = 0
+                green_mask[limit_y:, :] = 0
             red_objects = find_objects(red_mask)
             green_objects = find_objects(green_mask)
         else:

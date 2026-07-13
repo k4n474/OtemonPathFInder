@@ -1123,7 +1123,7 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
     red_target_x = 90
     green_target_x = frame_width - 90
     max_angle = 30
-    kp = 0.3
+    kp = 0.1
     ki = 0
     kd = 0.01
     pid = PIDController(kp=kp, ki=ki, kd=kd, integral_limit=300)
