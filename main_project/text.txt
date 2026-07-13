@@ -1,3 +1,26 @@
-次やること:
-    壁と床の境界線を読めるようにする。
-    それを使ってジャイロリセット。
+from gpiozero import Servo
+from time import sleep
+
+servo = Servo(
+    13,
+    min_pulse_width=0.8 / 1000,
+    max_pulse_width=2.2 / 1000
+)
+
+try:
+    while True:
+        servo.value = 0
+        sleep(2)
+        servo.value = 0.7
+        sleep(2)
+        servo.value = 0
+        sleep(2)
+        servo.value = -0.7
+        sleep(2)
+        
+
+except KeyboardInterrupt:
+    pass
+
+finally:
+    servo.detach()
