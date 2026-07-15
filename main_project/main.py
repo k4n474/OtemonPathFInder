@@ -10,16 +10,16 @@ from buzzer import buzzer_start, buzzer_stop, buzzer_sleep, hurt_beats
 
 TIMEOUT_SECONDS = 30
 FAR_OBJECT_AREA_MAX = 3500
-# detector = PiColorDetector(enable_recording=False, detect_boundary_enabled=False)
+detector = PiColorDetector(enable_recording=True, detect_boundary_enabled=False)
 from newobot import dc_motor, set_angle, stop, cleanup
 
 
-# def set_boundary_detection(enabled):
-#     detector.detect_boundary_enabled = enabled
+def set_boundary_detection(enabled):
+    detector.detect_boundary_enabled = enabled
 
 
-# def set_object_detection(enabled):
-#     detector.detect_objects_enabled = enabled
+def set_object_detection(enabled):
+    detector.detect_objects_enabled = enabled
 
 class PIDController:
     def __init__(self, kp=0.1, ki=0.01, kd=0.05, integral_limit=None):
@@ -266,7 +266,7 @@ def select_front_object(result):
 
     return selected_color, selected_object
 
-def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
+def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=1.5):
     """
     一番手前に見えているオブジェクトに合わせてPID制御しながら前進する。
 
@@ -276,9 +276,9 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
     十分端に寄っていたらステアリングを戻し、straight_seconds 秒だけ直進する。
     """
     frame_width = FRAME_SIZE[0]
-    red_target_x = 90
-    green_target_x = frame_width - 90
-    max_angle = 30
+    red_target_x = 30
+    green_target_x = frame_width - 30
+    max_angle = 50
     kp = 0.1
     ki = 0
     kd = 0.01
@@ -312,7 +312,7 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
                     # バックする
                     ab = 1
                     set_angle(0)
-                    dc_motor(-40)
+                    dc_motor(-70)
                     time.sleep(back_seconds)
                         
 
@@ -334,14 +334,12 @@ def untiunti(duty_cycle, straight_seconds=0.6, back_seconds=0.6):
 
             if color_name == "red":
                 if ab == 0:
-                    print("unt")
-                    target_x = 35.8+6800/(current_height+1.2)
+                    target_x = red_target_x  # 35.8+6800/(current_height+1.2)
                 else:
                     target_x = red_target_x
             else:
                 if ab == 0:
-                    print("Unt")
-                    target_x = 480-(35.8+6800/(current_height+1.2))
+                    target_x = green_target_x  # 480-(35.8+6800/(current_height+1.2))
                 else:
                     target_x = green_target_x
 
@@ -374,7 +372,7 @@ def find_obj(duty_cycle, rd):
     Returns:
         str | None: 見つけた色名。中断されたら None
     """
-    steering_angle=30
+    steering_angle=40
     try:
         if rd == 0:
             set_angle(steering_angle)
@@ -404,62 +402,14 @@ def find_obj(duty_cycle, rd):
 def main():
     print("robot init")
     try:
-        # detector.start()
-        # if detector.recording_path is not None:
-        #     print(f"録画開始: {detector.recording_path}")
-        
-        power = 80
-
-        set_angle(0)
-
-        for i in range(5):
-            set_angle(i * -10)
-            buzzer_sleep(0.1)
-            sleep(1)
-        
-
-        # dc_motor(power)
-        # sleep(1)
-        # stop()
-
-        # sleep(0.5)
-
-        # dc_motor(power * -1)
-        # sleep(1)
-        # stop()
-
-        # sleep(0.5)
-
-        # set_angle(50)
-        # dc_motor(power)
-        # sleep(1)
-        # stop()
-
-        # sleep(0.5)
-
-        # dc_motor(power * -1)
-        # sleep(1)
-        # stop()
-
-        # sleep(0.5)
+        detector.start()
+        if detector.recording_path is not None:
+            print(f"録画開始: {detector.recording_path}")
 
 
-        # set_angle(-50)
-        # dc_motor(power)
-        # sleep(1)
-        # stop()
-
-        # sleep(0.5)
-        
-        # dc_motor(power *-1)
-        # sleep(1)
-        # stop()
-
-
-
-        # while True:
-        #     # find_obj(70, 1)
-            # untiunti(50)
+        while True:
+            find_obj(70, 1)
+            untiunti(70)
         
         
        
@@ -488,9 +438,9 @@ def main():
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"エラー: {exc}")
     finally:
-        # detector.stop()
-        # if detector.recording_path is not None:
-        #     print(f"録画保存: scp raspi:{detector.recording_path} ~/workspace/pivideos")
+        detector.stop()
+        if detector.recording_path is not None:
+            print(f"録画保存: scp 10.178.179.239:{detector.recording_path} ~/workspace/pivideos")
         cleanup()
         print("cleanup")
 

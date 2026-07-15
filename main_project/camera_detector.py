@@ -617,10 +617,10 @@ class PiColorDetector:
             green_mask = create_mask(hsv, "green", self.models["green"], [self.models["red"], self.models["other"]])
             red_mask[:GUIDE_TOP_LINE_Y, :] = 0
             green_mask[:GUIDE_TOP_LINE_Y, :] = 0
-            if self.ignore_below_y is not None:
-                limit_y = max(0, min(int(self.ignore_below_y), frame.shape[0]))
-                red_mask[limit_y:, :] = 0
-                green_mask[limit_y:, :] = 0
+            # if self.ignore_below_y is not None:
+            #     limit_y = max(0, min(int(self.ignore_below_y), frame.shape[0]))
+            #     red_mask[limit_y:, :] = 0
+            #     green_mask[limit_y:, :] = 0
             red_objects = find_objects(red_mask)
             green_objects = find_objects(green_mask)
         else:
